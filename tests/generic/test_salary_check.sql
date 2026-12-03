@@ -2,7 +2,7 @@
 
 SELECT * FROM
     {{ model }}
-    WHERE {{column_name }} < 10000
+    WHERE {{column_name }} < 10000 
     
 
 {% endtest %}
