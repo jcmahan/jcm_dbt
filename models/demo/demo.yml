@@ -1,19 +1,22 @@
 version: 2
 
-models: 
+models:
   - name: employee
     description: "Employee DBT Model"
     columns:
       - name: emp_id
         data_tests:
-        - unique
-        - not_null
-        - accepted_values:
-            arguments: 
-              values: [1,2,3,4,5]               
-              quote: false
-              config: 
-                severity: warn
+          - unique
+          - not_null
+          - accepted_values:
+              arguments:
+                values: [1, 2, 3, 4, 5]
+                quote: false
+                config:
+                  severity: warn
+      - name: emp_salary
+        data_tests:
+          - salary_check
 
 sources:
   - name: employee
