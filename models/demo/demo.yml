@@ -21,6 +21,8 @@ models:
     description: 'Customer table DBT model'
   - name: customer_view
     description: "DBT model for the customer view"
+  - name: sales
+    description: 'dbt model for sales table'
 
 sources:
   - name: employee
@@ -33,3 +35,8 @@ sources:
     schema: public
     tables:
       - name: CUSTOMER_SRC
+  - name: sales
+    database: DBT_DB
+    schema: PUBLIC
+    tables:
+      - name: SALES_SRC
