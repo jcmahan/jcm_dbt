@@ -27,6 +27,10 @@ models:
     description: 'dbt model for product table scd1'
   - name: purchase
     description: 'dbt model for purchase table scd1 merging'
+  - name: clean_orders
+    description: 'dbt model for cleaning base orders table scd1 ephemeral'
+  - name: final_orders
+    description: 'dbt model for final cleaned orders table'
 
 sources:
   - name: employee
@@ -54,3 +58,8 @@ sources:
     schema: public
     tables:
       - name: purchase_src
+  - name: orders
+    database: dbt_db
+    schema: public
+    tables:
+      - name: base_orders
