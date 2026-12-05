@@ -31,6 +31,8 @@ models:
     description: 'dbt model for cleaning base orders table scd1 ephemeral'
   - name: final_orders
     description: 'dbt model for final cleaned orders table'
+  - name: session
+    description: 'dbt model for session table'
 
 sources:
   - name: employee
@@ -68,3 +70,8 @@ sources:
     schema: public
     tables: 
       - name: patient_src
+  - name: session
+    database: dbt_db
+    schema: public
+    tables: 
+      - name: session_src
