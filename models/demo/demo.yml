@@ -33,6 +33,10 @@ models:
     description: 'dbt model for final cleaned orders table'
   - name: session
     description: 'dbt model for session table'
+  - name: concat_name
+    description: "dbt model for the concat name"
+  - name: concat_address
+    description: 'dbt model for the concat address'
 
 sources:
   - name: employee
