@@ -3,14 +3,21 @@ version: 2
 sources:
   - name: jaffle_shop
     database: raw
+    schema: jaffle_shop
     tables:
       - name: customers
         columns:
           - name: id
+            description: primary key 
             data_tests:
               - unique
               - not_null
       - name: orders
+        config: 
+          freshness: 
+            warn_after: 
+              count: 24
+              period: hour
         columns: 
           - name: id
             data_tests:
