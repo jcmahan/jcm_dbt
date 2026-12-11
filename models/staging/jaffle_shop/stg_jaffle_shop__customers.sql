@@ -9,7 +9,7 @@ source as (
 renamed as (
 
     select
-        id,
+        id AS customer_id,
         first_name,
         last_name
 
