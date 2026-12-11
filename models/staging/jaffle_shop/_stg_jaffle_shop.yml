@@ -29,6 +29,6 @@ models:
           - unique
           - not_null
       - name: first_name
-        description: The customer's given name.
+        description: The customer's first name.
       - name: last_name
         description: The customer's surname.
