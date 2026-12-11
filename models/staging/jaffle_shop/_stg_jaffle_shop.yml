@@ -17,8 +17,14 @@ models:
                 to: ref('stg_jaffle_shop__customers')
                 field: customer_id
   - name: stg_jaffle_shop__customers
+    description: Staged customer data from our jaffle_shop app, cleaned and standardized with one row per customer.
     columns:
       - name: customer_id
+        description: The primary key for customers.
         data_tests:
           - unique
           - not_null
+      - name: first_name
+        description: The customer's given name.
+      - name: last_name
+        description: The customer's surname.
