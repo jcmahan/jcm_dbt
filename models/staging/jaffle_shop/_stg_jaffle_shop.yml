@@ -1,26 +1,30 @@
 models:
   - name: stg_jaffle_shop__orders
+    description: one order per row
     columns:
       - name: order_id
+        description: primary key for the orders table. 
         data_tests:
           - unique
           - not_null
       - name: order_status
+        description: one of five possible descriptors for a given order
         data_tests:
           - accepted_values:
               arguments: 
                 values: ['completed', 'shipped', 'placed', 'return_pending', 'returned']
       - name: customer_id
+        description: each order will belong to a given customer id, which also exists in the customers model. 
         data_tests:
           - relationships:
               arguments: 
                 to: ref('stg_jaffle_shop__customers')
                 field: customer_id
   - name: stg_jaffle_shop__customers
-    description: Staged customer data from our jaffle_shop app, cleaned and standardized with one row per customer.
+    description: the grain of this table is one unique customer per row.
     columns:
       - name: customer_id
-        description: The primary key for customers.
+        description: The primary key for customers table.
         data_tests:
           - unique
           - not_null
