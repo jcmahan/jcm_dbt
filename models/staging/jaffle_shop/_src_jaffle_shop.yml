@@ -1,0 +1,29 @@
+version: 2
+
+sources:
+  - name: jaffle_shop
+    database: raw
+    schema: jaffle_shop
+    description: A clone of a postgres application database
+    tables:
+      - name: customers
+        description: raw customer data. 
+        columns:
+          - name: id
+            description: primary key for customer data
+            data_tests:
+              - unique
+              - not_null
+      - name: orders
+        description: raw orders data.
+        config: 
+          freshness: 
+            warn_after: 
+              count: 24
+              period: hour
+        columns: 
+          - name: id
+            description: primary key for orders data
+            data_tests:
+              - unique
+              - not_null
