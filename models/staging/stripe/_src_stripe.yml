@@ -10,8 +10,8 @@ sources:
           freshness: 
             warn_after: 
               count: 48
-              period: hour
+              period: day
             error_after: 
               count: 96
-              period: hour
+              period: day
             
