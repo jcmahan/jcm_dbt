@@ -1,6 +1,6 @@
 models:
   - name: stg_jaffle_shop__orders
-    description: one order per row
+    description: staged order data from the jaffle shop app
     columns:
       - name: order_id
         description: primary key for the orders table. 
@@ -14,7 +14,7 @@ models:
               arguments: 
                 values: ['completed', 'shipped', 'placed', 'return_pending', 'returned']
       - name: customer_id
-        description: each order will belong to a given customer id, which also exists in the customers model. 
+        description: each order will belong to a given customer id, which also exists in the customers model (foreign key to stg_customers.customer_id). 
         data_tests:
           - relationships:
               arguments: 
