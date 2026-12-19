@@ -13,7 +13,7 @@ renamed as (
         orderid AS order_id,
         paymentmethod AS payment_method,
         status AS payment_status,
-        amount / 100 AS payment_amount,
+        {{ cents_to_dollars("amount") }} AS payment_amount,
         created AS created_at,
         _batched_at
 
